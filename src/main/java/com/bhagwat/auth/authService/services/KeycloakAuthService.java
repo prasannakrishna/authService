@@ -276,6 +276,8 @@ public class KeycloakAuthService {
                 // Update: set firstName, email, emailVerified, clear requiredActions, set attributes
                 java.util.Map<String, Object> userUpdate = new java.util.LinkedHashMap<>();
                 userUpdate.put("firstName", firstName);
+                // scm realm user profile requires lastName; without it Keycloak returns "Account is not fully set up"
+                userUpdate.put("lastName", firstName);
                 if (email != null) { userUpdate.put("email", email); userUpdate.put("emailVerified", true); }
                 userUpdate.put("requiredActions", List.of());
                 if (!kcAttributes.isEmpty()) userUpdate.put("attributes", kcAttributes);
@@ -289,6 +291,7 @@ public class KeycloakAuthService {
                 userRep.put("enabled", true);
                 userRep.put("emailVerified", true);
                 userRep.put("firstName", firstName);
+                userRep.put("lastName", firstName);
                 if (email != null) userRep.put("email", email);
                 userRep.put("requiredActions", List.of());
                 userRep.put("credentials", List.of(cred));
